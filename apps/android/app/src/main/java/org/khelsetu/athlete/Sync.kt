@@ -43,6 +43,7 @@ suspend fun request(token: String, body: String?=null) = withContext(Dispatchers
         conn.connectTimeout=8000
         conn.readTimeout=15000
         conn.instanceFollowRedirects=false
+        conn.setRequestProperty("X-KhelSetu-View","summary")
         if(token.isNotBlank()) conn.setRequestProperty("Authorization","Bearer $token")
         if(body!=null) {
             conn.requestMethod="POST"

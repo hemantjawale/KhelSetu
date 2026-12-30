@@ -27,6 +27,7 @@ function dashboard(
   profile: Profile,
   coaches: Profile[],
   books: RecordBook[],
+  compact = false,
 ): Dashboard {
   return {
     profile,
@@ -40,12 +41,21 @@ function dashboard(
           ? j.coach === profile.id
           : j.athlete === profile.id,
       )
+      .map((j) =>
+        compact
+          ? { ...j, attempts: j.attempts.map(({ packet, ...rest }) => rest) }
+          : j,
+      )
       .sort((a, b) =>
         b.attempts.at(-1)!.created.localeCompare(a.attempts.at(-1)!.created),
       ),
   };
 }
-function local(token: string, input?: z.infer<typeof action>) {
+function local(
+  token: string,
+  input: z.infer<typeof action> | undefined,
+  compact: boolean,
+) {
   const profile = people.find((p) => p.id === token);
   if (!profile) return error("Choose a demo profile", 401);
   const coaches = people.filter((p) => p.role === "coach");
@@ -62,7 +72,7 @@ function local(token: string, input?: z.infer<typeof action>) {
         JSON.stringify(book),
       );
     db.exec("COMMIT");
-    return response(dashboard(profile, coaches, [book]));
+    return response(dashboard(profile, coaches, [book], compact));
   } finally {
     db.close();
   }
@@ -95,7 +105,8 @@ async function handle(req: Request) {
     }
     if (!token) return response({ demo, people: demo ? people : [] }, 401);
     const input = req.method === "POST" ? action.parse(body) : undefined;
-    if (!db) return local(token, input);
+    const compact = req.headers.get("X-KhelSetu-View") === "summary";
+    if (!db) return local(token, input, compact);
     const {
       data: { user },
     } = await db.auth.getUser(token);
@@ -141,7 +152,7 @@ async function handle(req: Request) {
         }
       }
       if (profile.role === "athlete")
-        return response(dashboard(profile, coaches, [book]));
+        return response(dashboard(profile, coaches, [book], compact));
     }
     const { data: rows, error: be } = await db
       .from("books")
