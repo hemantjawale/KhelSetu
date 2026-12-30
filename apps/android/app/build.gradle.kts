@@ -7,7 +7,9 @@ plugins {
 }
 android {
     namespace = "org.khelsetu.athlete"
-    compileSdk = 35
+    compileSdk {
+        version = release(36) { minorApiLevel = 1 }
+    }
     defaultConfig {
         applicationId = "org.khelsetu.athlete"
         minSdk = 28
@@ -27,6 +29,7 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.work:work-runtime-ktx:2.10.1")
+    implementation("androidx.health.connect:connect-client:1.1.0")
     implementation("androidx.room:room-ktx:2.7.2")
     ksp("androidx.room:room-compiler:2.7.2")
     listOf("camera-camera2","camera-lifecycle","camera-video","camera-view").forEach {

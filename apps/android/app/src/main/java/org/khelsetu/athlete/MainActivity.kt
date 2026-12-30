@@ -44,7 +44,7 @@ class MainActivity: ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme(colorScheme=lightColorScheme(primary=Teal,onPrimary=Color.White,background=Mist,
-                surface=Color.White,onSurface=Pine,onBackground=Pine)) {
+                secondaryContainer=Leaf,onSecondaryContainer=Pine,surface=Color.White,onSurface=Pine,onBackground=Pine)) {
                 Surface(Modifier.fillMaxSize(),color=Mist) { App() }
             }
         }
@@ -210,8 +210,9 @@ class MainActivity: ComponentActivity() {
                         }
                     }
                     Text("Optional motion replay",fontWeight=FontWeight.Bold)
-                    Text(capture?.message ?: "Only motion points are shared. The temporary clip is removed after processing.")
-                    OutlinedButton(onClick={screen="Camera"}){Text(if(capture==null)"Record a jump" else "Record again")}
+                    Text(capture?.message ?: "Only motion points are shared. Original videos stay on this device.")
+                    ImportClip({capture=it},{screen="Camera"})
+                    if(capture!=null) TextButton(onClick={capture=null}){Text("Remove replay")}
                     Row(verticalAlignment=Alignment.CenterVertically){
                         Checkbox(checked=consent,onCheckedChange={consent=it})
                         Text("Share this attempt with my chosen coach.")
@@ -283,6 +284,7 @@ fun Wellbeing(owner: String) {
     var effort by remember {mutableFloatStateOf(existing?.optInt("effort")?.toFloat() ?: 3f)}
     Text("Daily check-in",fontSize=23.sp,fontWeight=FontWeight.Bold)
     Text("Optional · on this phone only. Skip on shared devices. No entries are sent to coaches.")
+    StepsPanel()
     Panel {
         Text("Mood · ${mood.toInt()}/5")
         Slider(value=mood,onValueChange={mood=it},steps=3,valueRange=1f..5f)

@@ -59,7 +59,7 @@ object Motion {
                     currentCoroutineContext().ensureActive()
                     val ms=(i*1000f/15).roundToInt()
                     if(ms>=duration) break
-                    val raw=reader.getFrameAtTime(ms*1000L,MediaMetadataRetriever.OPTION_CLOSEST)
+                    val raw=reader.getScaledFrameAtTime(ms*1000L,MediaMetadataRetriever.OPTION_CLOSEST,720,720)
                     if(raw==null){ frames.add(Frame(ms,missing));continue }
                     val bmp=if(raw.config==Bitmap.Config.ARGB_8888) raw else raw.copy(Bitmap.Config.ARGB_8888,false)
                     w=bmp.width
