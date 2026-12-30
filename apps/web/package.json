@@ -11,7 +11,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write app lib tests"
+    "format": "prettier --write app lib tests",
+    "db:setup": "node --env-file-if-exists=.env.local --import tsx scripts/setup.ts"
   },
   "keywords": [],
   "author": "",
@@ -20,17 +21,19 @@
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource-variable/manrope": "^6.0.0",
-    "@supabase/supabase-js": "^2.121.0",
     "lucide-react": "^1.97.0",
     "next": "^16.5.3",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recharts": "^3.11.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "prettier": "^3.10.3",

@@ -10,8 +10,7 @@ test("athlete sends a timed motion packet and only the selected coach can reply"
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   process.env.DEMO_DB = path;
   process.env.KHELSETU_DEMO = "true";
-  delete process.env.SUPABASE_URL;
-  delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+  delete process.env.DATABASE_URL;
   const { GET, POST } = await import("../app/api/route");
   function call(token: string, body?: unknown, compact = false) {
     const req = new Request("http://localhost/api", {

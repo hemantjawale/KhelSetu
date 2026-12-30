@@ -4,6 +4,10 @@
 
 An athlete logs a tape-measured standing broad jump, chooses a coach and can attach a compact motion replay. The coach reviews the attempt on the web, marks a point in the replay and sends feedback. A second attempt stays in the same job. One simulated credit covers both reviews, including requests for clearer recordings.
 
+## Hosted database
+
+KhelSetu uses Neon PostgreSQL through the Next.js API. Copy apps/web/.env.example to apps/web/.env.local, set DATABASE_URL to your Neon connection string and run `npm run db:setup` from apps/web after installing dependencies. Follow the [pilot guide](docs/pilot.md) to provision accounts. Android continues using Room for its offline queue.
+
 ## Try the local demo
 
 Use Node.js 24 LTS or newer with npm. The API uses Node's built-in SQLite module. Run these commands from the repository root.
@@ -14,7 +18,7 @@ npm ci
 npm run dev -- --hostname 127.0.0.1
 ```
 
-Open [the web dashboard](http://127.0.0.1:3000). With no Supabase environment variables, development mode uses fictional accounts and a local SQLite file. Keep the demo on loopback and use fictional data only. The demo profile switcher is intentionally unauthenticated.
+Open [the web dashboard](http://127.0.0.1:3000). With no `DATABASE_URL`, development mode uses fictional accounts and a local SQLite file. Keep the demo on loopback and use fictional data only. The demo profile switcher is intentionally unauthenticated.
 
 1. Use **Asha Patil** to log a jump, select Arjun and agree to share the attempt. A tape reading alone is enough. Earlier demo jobs include clearly labelled illustrative motion.
 2. Use the top-right account menu to switch to **Arjun Deshmukh**. Choose the new jump under Reviews. Leave feedback or request a clearer clip. With a motion file, scrub to an instant before sending.
@@ -48,7 +52,7 @@ On Linux or macOS use ./gradlew. The default debug target is the host web server
 | [apps/web/app/api](apps/web/app/api) | Shared HTTP endpoint and persistence adapters |
 | [apps/web/lib/domain.ts](apps/web/lib/domain.ts) | Review lifecycle, packet validation, permissions and credit rules |
 | [apps/android](apps/android) | Kotlin, Compose, CameraX, MediaPipe, Room, WorkManager and Health Connect |
-| [supabase/migrations](supabase/migrations) | Optional hosted authentication and PostgreSQL schema |
+| [database/migrations](database/migrations) | Neon PostgreSQL tables for profiles, accounts, sessions and coaching records |
 | [ml](ml/README.md) | Python packet codec, label template and grouped reliability experiment |
 | [docs](docs) | Original proposal, archived research starter and pilot operations |
 
@@ -71,4 +75,4 @@ The Python demo tests the training and export pipeline using synthetic examples.
 
 ## Pilot scope
 
-See [deployment and data handling](docs/pilot.md) for Supabase setup and limits. This is a single-drill prototype. The passport is self-reported. Sponsorship funding, identity verification, automated technique coaching, voice messages and live payments remain future work. The [project proposal](docs/One-Nation-One-Athlete.pdf) describes the broader research plan.
+See [deployment and data handling](docs/pilot.md) for Neon setup and limits. This is a single-drill prototype. The passport is self-reported. Sponsorship funding, identity verification, automated technique coaching, voice messages and live payments remain future work. The [project proposal](docs/One-Nation-One-Athlete.pdf) describes the broader research plan.

@@ -120,7 +120,7 @@ export function change(
       id: input.id,
       created: new Date().toISOString(),
       distance: input.distance,
-      packet: input.packet,
+      ...(input.packet ? { packet: input.packet } : {}),
     };
     if (input.job) {
       if (
